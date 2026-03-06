@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Staff Application</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+<h1>MSTBRN Community</h1>
+<div>
+<a href="index.html">Home</a>
+<a href="staff.html">Staff</a>
+<a href="apply.html">Staff Application</a>
+<a href="rules.html">Rules</a>
+</div>
+</nav>
+
+<section class="content">
+
+<h2>Formulir Pendaftaran Staff</h2>
+
+<form id="form">
+
+<label>Username Roblox</label>
+<input type="text" id="roblox" required>
+
+<label>Username Discord</label>
+<input type="text" id="discord" required>
+
+<label>Apa kamu yakin bisa menjalankan tugas dengan baik?</label>
+<select id="tugas">
+<option>Ya</option>
+<option>Tidak</option>
+</select>
+
+<label>Kamu siap jika kamu tidak berkontribusi akan mendapat teguran dari owner/manager server?</label>
+<select id="teguran">
+<option>Siap</option>
+<option>Tidak</option>
+</select>
+
+<label>Jelaskan kenapa kamu ingin mengajukan diri kepada komunitas kami</label>
+<textarea id="alasan" required></textarea>
+
+<label>Pilih role yang ingin kamu daftarkan</label>
+<select id="role">
+<option>Admin</option>
+<option>Moderator Map</option>
+<option>Staff Server</option>
+<option>Head Admin</option>
+<option>Developer</option>
+</select>
+
+<button type="submit">Kirim</button>
+
+</form>
+
+<p class="footer">
+kami akan mempertimbangkan pengajuan kamu, mungkin membutuhkan waktu 2-4 hari, silahkan menunggu sampai kami menghubungi
+</p>
+
+</section>
+
+<script>
+
+const WEBHOOK="https://discord.com/api/webhooks/1479544499423416320/Kgn_B-XD-ja9H9Md0KA7vhrZgZH1Xfqp1yis6VsKq6x61JoXyRPGUItSyYZS7XqGwHWR"
+const ROLE="1450023118860193875"
+const LOGO="https://cdn.discordapp.com/attachments/1469783310229045469/1479184802367275169/ChatGPT_Image_4_Mar_2026_23.23.49.png?ex=69ac6f32&is=69ab1db2&hm=e9d988db1e4cfbd880e76d220e17d809a029ed124e12fdb647883994c55f16ca&"
+
+document.getElementById("form").addEventListener("submit",e=>{
+
+e.preventDefault()
+
+let roblox=document.getElementById("roblox").value
+let discord=document.getElementById("discord").value
+let tugas=document.getElementById("tugas").value
+let teguran=document.getElementById("teguran").value
+let alasan=document.getElementById("alasan").value
+let role=document.getElementById("role").value
+
+fetch(WEBHOOK,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+
+content:"<@&"+ROLE+"> Pendaftaran Staff Baru",
+
+embeds:[{
+
+title:"MSTBRN Community Staff Application",
+thumbnail:{url:LOGO},
+color:3447003,
+
+fields:[
+{name:"Roblox",value:roblox,inline:true},
+{name:"Discord",value:discord,inline:true},
+{name:"Menjalankan tugas",value:tugas},
+{name:"Siap ditegur",value:teguran},
+{name:"Role",value:role},
+{name:"Alasan",value:alasan}
+],
+
+timestamp:new Date()
+
+}]
+
+})
+})
+
+alert("Pendaftaran berhasil dikirim!")
+
+})
+
+</script>
+
+</body>
+</html>
